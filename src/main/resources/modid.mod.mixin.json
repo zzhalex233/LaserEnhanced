@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.example.modid.mixin.mod",
+  "plugin": "com.zzhalex233.laserfree.ModMixinConfigPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(MOD)",
+  "client": [
+    "com.zzhalex233.laserfree.mixin.mod.hei.JustEnoughItemsMixin"
+  ],
+  "mixins": [],
+  "server": [],
+  "setSourceFile": true,
+  "minVersion": "0.8.7"
+}
