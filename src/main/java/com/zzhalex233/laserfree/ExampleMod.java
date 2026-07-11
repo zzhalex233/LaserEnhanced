@@ -13,7 +13,7 @@ public class ExampleMod {
 
     public static final Logger LOGGER = LogManager.getLogger(Reference.MOD_NAME);
 
-    @SidedProxy(modId = Reference.MOD_ID, clientSide = "com.example.modid.proxy.ClientProxy", serverSide = "com.example.modid.proxy.CommonProxy")
+    @SidedProxy(modId = Reference.MOD_ID, clientSide = "com.zzhalex233.laserfree.proxy.ClientProxy", serverSide = "com.zzhalex233.laserfree.proxy.CommonProxy")
     public static IProxy proxy;
     /**
      * <a href="https://cleanroommc.com/wiki/forge-mod-development/event#overview">

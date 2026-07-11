@@ -57,7 +57,8 @@ unimined.minecraft {
         if (use_access_transformer.toBoolean()) {
             accessTransformer "${rootProject.projectDir}/src/main/resources/$access_transformer_locations"
         }
-        loader "0.5.14-alpha"
+        loader "0.5.15-alpha"
+        runs.auth.username = minecraft_username
         runs.all {
             systemProperty("crl.dev.mixin", "${mod_id}.default.mixin.json,${mod_id}.mod.mixin.json")
             args += ['--username', minecraft_username]
@@ -106,6 +107,10 @@ dependencies {
 apply from: 'gradle/scripts/dependencies.gradle'
 
 processResources {
+//    inputs.property 'mod_version', mod_version
+//    filesMatching('**/mcmod.info') {
+//        expand(mod_version: mod_version)
+//    }
     rename '(.+_at.cfg)', 'META-INF/$1'
 }
 
@@ -167,7 +172,8 @@ if (!enable_shadow.toBoolean()) {
 }
 
 compileJava {
-    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
+    options.release.set(8)
 }
 
 jar {

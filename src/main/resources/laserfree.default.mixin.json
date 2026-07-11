@@ -1,10 +1,10 @@
 {
   "required": true,
-  "package": "com.example.modid.mixin",
+  "package": "com.zzhalex233.laserfree.mixin",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "client": [
-    "com.zzhalex233.laserfree.mixin.MinecraftMixin"
+    "MinecraftMixin"
   ],
   "mixins": [],
   "server": [],
