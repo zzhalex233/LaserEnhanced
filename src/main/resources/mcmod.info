@@ -1,0 +1,12 @@
+[{
+    "modid": "laserenhanced",
+    "name": "LaserEnhanced",
+    "version": "1.0",
+    "mcversion": "1.12.2",
+    "description": "Improves PlusTiC's Laser Gun with unrestricted and smoother firing, and visually better beams.",
+    "authorList": ["zzhalex233"],
+    "credits": "",
+    "url": "https://github.com/zzhalex233/LaserEnhanced",
+    "updateJSON": "",
+    "logoFile": ""
+}]

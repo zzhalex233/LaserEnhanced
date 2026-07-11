@@ -1,4 +1,4 @@
-package com.zzhalex233.laserfree;
+package com.zzhalex233.laserenhanced;
 
 import net.minecraftforge.fml.common.Loader;
 import org.objectweb.asm.tree.ClassNode;
@@ -29,12 +29,10 @@ public class ModMixinConfigPlugin implements IMixinConfigPlugin {
      */
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        switch (mixinClassName.split("\\.")[5]) {
-            case "hei":
-                return Loader.isModLoaded("jei");
-            default:
-                return true;
+        if (mixinClassName.startsWith("com.zzhalex233.laserenhanced.mixin.mod.plustic.")) {
+            return Loader.isModLoaded("plustic");
         }
+        return true;
     }
 
     @Override
