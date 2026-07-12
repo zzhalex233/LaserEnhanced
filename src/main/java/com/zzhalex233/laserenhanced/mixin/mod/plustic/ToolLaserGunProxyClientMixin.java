@@ -22,25 +22,25 @@ import slimeknights.tconstruct.library.utils.EntityUtil;
 public abstract class ToolLaserGunProxyClientMixin {
 
     @Unique
-    private static final Vec3d LASERFREE_WORLD_UP = new Vec3d(0.0D, 1.0D, 0.0D);
+    private static final Vec3d LASERENHANCED_WORLD_UP = new Vec3d(0.0D, 1.0D, 0.0D);
 
     @Unique
-    private static final double LASERFREE_FIRST_PERSON_FORWARD = 0.65D;
+    private static final double LASERENHANCED_FIRST_PERSON_FORWARD = 0.65D;
 
     @Unique
-    private static final double LASERFREE_FIRST_PERSON_SIDE = 0.45D;
+    private static final double LASERENHANCED_FIRST_PERSON_SIDE = 0.45D;
 
     @Unique
-    private static final double LASERFREE_FIRST_PERSON_DOWN = 0.25D;
+    private static final double LASERENHANCED_FIRST_PERSON_DOWN = 0.25D;
 
     @Unique
-    private static final double LASERFREE_THIRD_PERSON_FORWARD = 0.55D;
+    private static final double LASERENHANCED_THIRD_PERSON_FORWARD = 0.55D;
 
     @Unique
-    private static final double LASERFREE_THIRD_PERSON_SIDE = 0.32D;
+    private static final double LASERENHANCED_THIRD_PERSON_SIDE = 0.32D;
 
     @Unique
-    private static final double LASERFREE_THIRD_PERSON_DOWN = 0.35D;
+    private static final double LASERENHANCED_THIRD_PERSON_DOWN = 0.35D;
 
     @Redirect(
             method = "lambda$doRenderBeam$1",
@@ -51,7 +51,7 @@ public abstract class ToolLaserGunProxyClientMixin {
             require = 1,
             remap = false
     )
-    private static RayTraceResult laserfree$extendBeamOnMiss(EntityPlayer player, float range,
+    private static RayTraceResult laserenhanced$extendBeamOnMiss(EntityPlayer player, float range,
                                                              EntityLivingBase shooter) {
         RayTraceResult hit = EntityUtil.raytraceEntityPlayerLook(player, range);
         if (hit != null) {
@@ -71,11 +71,11 @@ public abstract class ToolLaserGunProxyClientMixin {
             require = 1,
             remap = false
     )
-    private static void laserfree$drawBeamFromMuzzle(Vec3d originalStart, Vec3d endpoint,
+    private static void laserenhanced$drawBeamFromMuzzle(Vec3d originalStart, Vec3d endpoint,
                                                      Vec3d cameraPosition, float width,
                                                      EntityLivingBase shooter, ItemStack activeLaserGun) {
         ClientUtils.drawBeam(
-                laserfree$getMuzzlePosition(shooter, activeLaserGun),
+                laserenhanced$getMuzzlePosition(shooter, activeLaserGun),
                 endpoint,
                 cameraPosition,
                 width
@@ -83,22 +83,22 @@ public abstract class ToolLaserGunProxyClientMixin {
     }
 
     @Unique
-    private static Vec3d laserfree$getMuzzlePosition(EntityLivingBase shooter, ItemStack activeLaserGun) {
+    private static Vec3d laserenhanced$getMuzzlePosition(EntityLivingBase shooter, ItemStack activeLaserGun) {
         Minecraft minecraft = Minecraft.getMinecraft();
         float partialTicks = minecraft.getRenderPartialTicks();
-        Vec3d eyePosition = laserfree$getInterpolatedEyePosition(shooter, partialTicks);
-        double handSign = laserfree$getPhysicalHand(shooter, activeLaserGun) == EnumHandSide.RIGHT
+        Vec3d eyePosition = laserenhanced$getInterpolatedEyePosition(shooter, partialTicks);
+        double handSign = laserenhanced$getPhysicalHand(shooter, activeLaserGun) == EnumHandSide.RIGHT
                 ? 1.0D
                 : -1.0D;
 
         if (shooter == minecraft.player && minecraft.gameSettings.thirdPersonView == 0) {
             Vec3d forward = shooter.getLook(partialTicks).normalize();
-            Vec3d right = laserfree$getViewRight(shooter, forward, partialTicks);
+            Vec3d right = laserenhanced$getViewRight(shooter, forward, partialTicks);
             Vec3d up = right.crossProduct(forward).normalize();
             return eyePosition
-                    .add(forward.scale(LASERFREE_FIRST_PERSON_FORWARD))
-                    .add(right.scale(handSign * LASERFREE_FIRST_PERSON_SIDE))
-                    .add(up.scale(-LASERFREE_FIRST_PERSON_DOWN));
+                    .add(forward.scale(LASERENHANCED_FIRST_PERSON_FORWARD))
+                    .add(right.scale(handSign * LASERENHANCED_FIRST_PERSON_SIDE))
+                    .add(up.scale(-LASERENHANCED_FIRST_PERSON_DOWN));
         }
 
         float bodyYaw = shooter.prevRenderYawOffset
@@ -107,13 +107,13 @@ public abstract class ToolLaserGunProxyClientMixin {
         Vec3d bodyForward = new Vec3d(-Math.sin(yawRadians), 0.0D, Math.cos(yawRadians));
         Vec3d bodyRight = new Vec3d(-Math.cos(yawRadians), 0.0D, -Math.sin(yawRadians));
         return eyePosition
-                .add(bodyForward.scale(LASERFREE_THIRD_PERSON_FORWARD))
-                .add(bodyRight.scale(handSign * LASERFREE_THIRD_PERSON_SIDE))
-                .add(0.0D, -LASERFREE_THIRD_PERSON_DOWN, 0.0D);
+                .add(bodyForward.scale(LASERENHANCED_THIRD_PERSON_FORWARD))
+                .add(bodyRight.scale(handSign * LASERENHANCED_THIRD_PERSON_SIDE))
+                .add(0.0D, -LASERENHANCED_THIRD_PERSON_DOWN, 0.0D);
     }
 
     @Unique
-    private static Vec3d laserfree$getInterpolatedEyePosition(EntityLivingBase shooter, float partialTicks) {
+    private static Vec3d laserenhanced$getInterpolatedEyePosition(EntityLivingBase shooter, float partialTicks) {
         double x = shooter.lastTickPosX + (shooter.posX - shooter.lastTickPosX) * partialTicks;
         double y = shooter.lastTickPosY + (shooter.posY - shooter.lastTickPosY) * partialTicks;
         double z = shooter.lastTickPosZ + (shooter.posZ - shooter.lastTickPosZ) * partialTicks;
@@ -121,7 +121,7 @@ public abstract class ToolLaserGunProxyClientMixin {
     }
 
     @Unique
-    private static EnumHandSide laserfree$getPhysicalHand(EntityLivingBase shooter, ItemStack activeLaserGun) {
+    private static EnumHandSide laserenhanced$getPhysicalHand(EntityLivingBase shooter, ItemStack activeLaserGun) {
         EnumHand hand = shooter.getHeldItem(EnumHand.OFF_HAND) == activeLaserGun
                 ? EnumHand.OFF_HAND
                 : EnumHand.MAIN_HAND;
@@ -131,9 +131,9 @@ public abstract class ToolLaserGunProxyClientMixin {
     }
 
     @Unique
-    private static Vec3d laserfree$getViewRight(EntityLivingBase shooter, Vec3d forward,
+    private static Vec3d laserenhanced$getViewRight(EntityLivingBase shooter, Vec3d forward,
                                                 float partialTicks) {
-        Vec3d right = forward.crossProduct(LASERFREE_WORLD_UP);
+        Vec3d right = forward.crossProduct(LASERENHANCED_WORLD_UP);
         if (right.lengthSquared() > 1.0E-6D) {
             return right.normalize();
         }

@@ -40,7 +40,7 @@ public abstract class ToolLaserGunMixin {
     public abstract int extractEnergy(ItemStack stack, int maxExtract, boolean simulate);
 
     @Inject(method = "_rightClick", at = @At("HEAD"), cancellable = true, require = 1, remap = false)
-    private void laserfree$claimAttackClickOnClient(ItemStack stack, World world, EntityPlayer player,
+    private void laserenhanced$claimAttackClickOnClient(ItemStack stack, World world, EntityPlayer player,
                                                     EnumHand hand,
                                                     CallbackInfoReturnable<ActionResult<ItemStack>> cir) {
         if (world.isRemote && TagUtil.getTagSafe(stack).getInteger(MODE_TAG) == 0) {
@@ -57,7 +57,7 @@ public abstract class ToolLaserGunMixin {
             require = 1,
             remap = false
     )
-    private Object laserfree$fireWithoutTarget(Optional<?> shotResult, Object fallback, ItemStack stack,
+    private Object laserenhanced$fireWithoutTarget(Optional<?> shotResult, Object fallback, ItemStack stack,
                                                World world, EntityPlayer player, EnumHand hand) {
         if (shotResult.isPresent()) {
             return shotResult.get();
